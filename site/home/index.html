@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepShare · Diagnosing and rebalancing the generation gap</title>
+<meta name="description" content="At equal loss weights, generation in a native unified model is starved rather than conflicted. StepShare measures each task's share of every AdamW step and rebalances it.">
+<link rel="canonical" href="https://LiRunGuo.github.io/StepShare/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StepShare">
+<meta property="og:description" content="Generation in a native unified model is starved, not conflicted: it gets under 1% of each AdamW step.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="data/facts.js"></script>
+<script src="data/table2.js"></script>
+<script src="data/share.js"></script>
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top">StepShare</a>
+  <nav aria-label="Sections">
+    <a href="#method">Method</a><a href="#start">Start</a><a href="#results">Results</a><a href="#share">Share</a><a href="#release">Release</a>
+  </nav>
+  <a class="gh" href="https://github.com/LiRunGuo/StepShare">GitHub</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <p class="eyebrow">Unified multimodal models · Optimisation</p>
+  <h1 id="hero-title">At equal loss weights, generation is <em>starved</em>, not conflicted.</h1>
+  <p class="lede">A native unified model reads and generates images with one network. Joint training makes generation worse,
+    and the usual fix is separate parameters. StepShare shows where the gap comes from: it splits every AdamW step into
+    each task's share and rebalances it. No parameters are added.</p>
+  <div class="actions">
+    <a class="btn primary" href="#start">Quick start</a>
+    <a class="btn" href="#results">See the results</a>
+    <a class="btn" href="https://github.com/LiRunGuo/StepShare">Code</a>
+  </div>
+  <ul class="pillars">
+    <li><span class="num"><span data-v="denseShareW1">0.9</span>%</span><span class="lbl">of each AdamW step is generation's at equal weights</span></li>
+    <li><span class="num"><span data-v="ssadamRecovery">91</span>%</span><span class="lbl">of the FID gap closed by StepShare-Adam (± 14 across seeds)</span></li>
+    <li><span class="num"><span data-v="ssadamWorstCoco">−0.5</span></span><span class="lbl">worst-layer COCO probe change, against <span data-v="w003WorstCoco">−5.4</span> at w = 0.03</span></li>
+  </ul>
+</section>
+
+<section id="method" class="block" aria-labelledby="method-title">
+  <p class="eyebrow">01 · Method</p>
+  <h2 id="method-title">One AdamW step is exactly two tasks' updates added together.</h2>
+  <p class="lead">Because the two tasks share one AdamW optimiser, each step Δ splits exactly into an understanding part and a
+    generation part, Δ = Δ<sub>u</sub> + Δ<sub>g</sub>. The generation share of the step is</p>
+  <p class="formula" aria-label="generation share equals mean squared generation part over the sum of mean squared parts">
+    share = mean‖Δ<sub>g</sub>‖² / (mean‖Δ<sub>u</sub>‖² + mean‖Δ<sub>g</sub>‖²)
+  </p>
+  <div class="cards">
+    <article class="card"><h3>Measure</h3><p>Split every step by depth: the shallow half (patch embedding and the first 14 layers) and the deep half.</p></article>
+    <article class="card"><h3>Diagnose</h3><p>At w = 1 generation gets <span data-v="denseShareW1">0.9</span>% of the squared step; in the deep half it gets <span data-v="denseShareDeep">1.3</span>%.</p></article>
+    <article class="card"><h3>Rebalance</h3><p>StepShare-Adam keeps one AdamW per task and scales generation's learning rate by 0.3 on the shallow half.</p></article>
+  </div>
+  <pre class="code" aria-label="StepShare-Adam, pseudo-code"><code>optim_u = AdamW(understanding_params, lr)
+optim_g = AdamW(generation_params, lr * (0.3 if shallow else 1.0))
+loss_u.backward(); loss_g.backward()   # separate backward passes
+optim_u.step(); optim_g.step()</code></pre>
+</section>
+
+<section id="start" class="block" aria-labelledby="start-title">
+  <p class="eyebrow">02 · Start</p>
+  <h2 id="start-title">The CPU checks run in seconds; the full table takes the GPU runs.</h2>
+  <div class="cards two">
+    <article class="card term">
+      <h3>For you</h3>
+      <pre><code id="cmd-block">git clone https://github.com/LiRunGuo/StepShare && cd StepShare
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+for t in tests/test_*.py; do python "$t"; done</code></pre>
+      <button class="copy" type="button" data-copy="cmd-block">Copy</button>
+    </article>
+    <article class="card term">
+      <h3>For your agent</h3>
+      <pre><code id="agent-block">Read docs/reproduce.md. Run the CPU tests, then reproduce the row for StepShare-Adam in
+Table 2 from configs/arms.json and report the numbers next to results/table2.json.</code></pre>
+      <button class="copy" type="button" data-copy="agent-block">Copy</button>
+    </article>
+  </div>
+</section>
+
+<section id="results" class="block" aria-labelledby="results-title">
+  <p class="eyebrow">03 · Results</p>
+  <h2 id="results-title">Rebalancing the share recovers most of the gap; StepShare-Adam recovers it without the probe cost.</h2>
+  <p class="lead">Recovery is the share of the FID gap between joint and generation-only training that each arm closes, paired
+    by seed (95% t interval). Probe columns are changes against understanding-only training, in points.</p>
+  <div class="table-wrap">
+    <table class="t2" id="t2">
+      <caption>Table 2. Recovery, caption likelihood and probe changes, from <code>results/table2.json</code>.</caption>
+      <thead>
+        <tr><th scope="col">Arm</th><th scope="col">n</th><th scope="col">Recovery, scale 1 (%)</th><th scope="col">ΔNLL</th>
+            <th scope="col">COCO L28</th><th scope="col">COCO worst</th><th scope="col">IN-100 worst</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="conclusions">
+    <ol>
+      <li><strong>Starved, not conflicted.</strong> Generation's share of the step falls from <span data-v="w003Share">14</span>% at w = 0.03 to <span data-v="denseShareW1">0.9</span>% at w = 1 under the same optimiser.</li>
+      <li><strong>Rebalancing closes the gap.</strong> StepShare-Adam recovers <span data-v="ssadamRecovery">91</span>% (± <span data-v="ssadamRecoveryCI">14</span>); task routing alone does not, and adds nothing on top of per-task Adam.</li>
+      <li><strong>The hidden cost is small.</strong> Its worst-layer COCO change is <span data-v="ssadamWorstCoco">−0.5</span> points, against <span data-v="w003WorstCoco">−5.4</span> for the w = 0.03 weighting.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="share" class="block" aria-labelledby="share-title">
+  <p class="eyebrow">04 · Share</p>
+  <h2 id="share-title">Generation's share of each step, by arm and depth.</h2>
+  <p class="lead">Mean over seeds of the generation share in percent, from <code>results/share.json</code>.</p>
+  <div id="share-chart" class="chart" role="img" aria-label="Generation share of the AdamW step for four arms, all parameters, shallow and deep halves"></div>
+  <p class="note">Shallow is the patch embedding and layers 0–13; deep is layers 14–27.</p>
+</section>
+
+<section id="release" class="block" aria-labelledby="release-title">
+  <p class="eyebrow">05 · Release</p>
+  <h2 id="release-title">Code, frozen configurations and the reproduction matrix are in the repository.</h2>
+  <div class="cards three">
+    <article class="card"><h3>Code</h3><p><code>stepshare/</code> model, split, StepShare-Adam, probes, report. <code>bagel/</code> the BAGEL-7B-MoT measurements.</p></article>
+    <article class="card"><h3>Configurations</h3><p><code>configs/arms.json</code> lists every arm's flags; <code>docs/reproduce.md</code> maps each Table 2 row to its command and seeds.</p></article>
+    <article class="card"><h3>Checkpoints</h3><p>Not distributed. Training, probes and FID are reproducible with the scripts.</p></article>
+  </div>
+  <pre class="code cite"><code>@unpublished{li2026stepshare,
+  title  = {StepShare: Diagnosing and Rebalancing the Generation Gap in Native Unified Multimodal Models},
+  author = {Li, Runguo},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>Numbers are generated from <code>results/</code> at commit <span id="commit"></span>.</span>
+  <a href="https://github.com/LiRunGuo/StepShare">GitHub</a>
+</footer>
+</body>
+</html>

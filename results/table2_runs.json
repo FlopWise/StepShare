@@ -1,0 +1,101 @@
+{
+ "depth_003_1": {
+  "0": "s5/sh003_de1_s0",
+  "1": "s5/sh003_de1_s1",
+  "2": "s5/sh003_de1_s2"
+ },
+ "depth_03_003": {
+  "0": "s5/sh03_de003_s0",
+  "1": "s5/sh03_de003_s1",
+  "2": "s5/sh03_de003_s2"
+ },
+ "depth_1_003": {
+  "0": "s5/sh1_de003_s0",
+  "1": "s5/sh1_de003_s1",
+  "2": "s5/sh1_de003_s2"
+ },
+ "gen": {
+  "0": "s3/gen_s0",
+  "1": "s3/gen_s1",
+  "2": "s3/gen_s2",
+  "3": "s6/gen_s3",
+  "4": "s6/gen_s4"
+ },
+ "joint": {
+  "0": "s3/joint_s0",
+  "1": "s3/joint_s1",
+  "2": "s3/joint_s2",
+  "3": "s6/joint_s3",
+  "4": "s6/joint_s4"
+ },
+ "joint_w001": {
+  "0": "s4/joint_w001_s0",
+  "1": "s4/joint_w001_s1",
+  "2": "s4/joint_w001_s2"
+ },
+ "joint_w003": {
+  "0": "s3/joint_w003_s0",
+  "1": "s3/joint_w003_s1",
+  "2": "s3/joint_w003_s2",
+  "3": "s6/joint_w003_s3",
+  "4": "s6/joint_w003_s4"
+ },
+ "joint_w01": {
+  "0": "s3/joint_w01_s0",
+  "1": "s3/joint_w01_s1",
+  "2": "s3/joint_w01_s2"
+ },
+ "modal": {
+  "0": "s3/joint_modal_s0",
+  "1": "s3/joint_modal_s1",
+  "2": "s3/joint_modal_s2"
+ },
+ "per_loss": {
+  "0": "s3/joint_pl_s0",
+  "1": "s3/joint_pl_s1",
+  "2": "s3/joint_pl_s2"
+ },
+ "per_task_adam": {
+  "0": "s6/joint_split_s0",
+  "1": "s6/joint_split_s1",
+  "2": "s6/joint_split_s2"
+ },
+ "per_task_norm": {
+  "0": "s6/joint_norm_s0",
+  "1": "s6/joint_norm_s1",
+  "2": "s6/joint_norm_s2"
+ },
+ "ssadam": {
+  "0": "s10/m1_b03_s0",
+  "1": "s10/m1_b03_s1",
+  "2": "s10/m1_b03_s2",
+  "3": "s10/m1_b03_s3",
+  "4": "s10/m1_b03_s4"
+ },
+ "task": {
+  "0": "s4/joint_task_s0",
+  "1": "s4/joint_task_s1",
+  "2": "s4/joint_task_s2",
+  "3": "s6/joint_task_s3",
+  "4": "s6/joint_task_s4"
+ },
+ "task_w003": {
+  "0": "s4/joint_task_w003_s0",
+  "1": "s4/joint_task_w003_s1",
+  "2": "s4/joint_task_w003_s2",
+  "3": "s6/joint_task_w003_s3",
+  "4": "s6/joint_task_w003_s4"
+ },
+ "task_w01": {
+  "0": "s4/joint_task_w01_s0",
+  "1": "s4/joint_task_w01_s1",
+  "2": "s4/joint_task_w01_s2"
+ },
+ "und": {
+  "0": "tbase/und_s0",
+  "1": "tbase/und_s1",
+  "2": "tbase/und_s2",
+  "3": "s6/und_s3",
+  "4": "s6/und_s4"
+ }
+}

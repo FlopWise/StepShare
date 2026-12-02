@@ -8,3 +8,4 @@ __pycache__/
 *.ckpt
 logs/
 results/raw/
+site/home/data/

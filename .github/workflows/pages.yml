@@ -1,0 +1,40 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate page data from results/
+        run: python site/scripts/gen_data.py
+      - name: Check the page
+        run: |
+          test -f site/home/data/table2.js && test -f site/home/data/share.js && test -f site/home/data/facts.js
+          python3 -c "import pathlib,re,sys; h=pathlib.Path('site/home/index.html').read_text(); bad=[m for m in re.findall(r'href=\"(?!https?:|#)([^\"]+)\"', h) if not pathlib.Path('site/home', m.split('#')[0]).exists() and m.split('#')[0]]; print('missing:', bad); sys.exit(1 if bad else 0)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/home
+  deploy:
+    # Deploys only from main of a public repository; pull requests just build.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

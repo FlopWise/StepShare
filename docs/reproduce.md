@@ -22,26 +22,29 @@ Hardware: one H100 for a joint run (under five hours); generation-only runs fit 
 
 | Row (Table 2) | Arm | Command | Seeds | Recovery, scale 1 / 4 (%) | ΔNLL | COCO L28 / worst | IN-100 worst | Run status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Dense, w = 1 (reference) | `joint` | `scripts/train.sh joint SEED` | 0–4 | — | 0.00 | −0.2 / −0.5 | −0.3 | TODO: map run ids |
-| Dense, w = 0.1 | `joint_w01` | `scripts/train.sh joint_w01 SEED` | 0–2 | 68 ± 18 / 60 ± 31 | 0.00 | +0.1 / −2.8 | −2.6 | TODO: map run ids |
-| Dense, w = 0.03 | `joint_w003` | `scripts/train.sh joint_w003 SEED` | 0–4 | 82 ± 12 / 78 ± 10 | 0.00 | +0.3 / −5.4 | −5.1 | TODO: map run ids |
-| Dense, w = 0.01 | `joint_w001` | `scripts/train.sh joint_w001 SEED` | 0–2 | 95 ± 9 / 90 ± 26 | 0.00 | −1.4 / −7.1 | −6.4 | TODO: map run ids |
-| Task routing, w = 1 | `task` | `scripts/train.sh task SEED` | 0–4 | 60 ± 22 / 29 ± 48 | 0.00 | +0.4 / +0.1 | −0.1 | TODO: map run ids |
-| Task routing, w = 0.1 | `task_w01` | `scripts/train.sh task_w01 SEED` | 0–2 | 80 ± 17 / 73 ± 19 | 0.00 | +0.7 / −1.7 | −1.1 | TODO: map run ids |
-| Task routing, w = 0.03 | `task_w003` | `scripts/train.sh task_w003 SEED` | 0–4 | 93 ± 5 / 96 ± 5 | −0.01 | −0.2 / −2.9 | −2.8 | TODO: map run ids |
-| Per-loss clipping | `per_loss` | `scripts/train.sh per_loss SEED` | 0–2 | 60 ± 23 / 51 ± 17 | −0.01 | +0.2 / −1.9 | −2.1 | TODO: map run ids |
-| Per-task normalised gradients | `per_task_norm` | `scripts/train.sh per_task_norm SEED` | 0–2 | 90 ± 10 / 86 ± 12 | +0.01 | −0.8 / −3.8 | −3.7 | TODO: map run ids |
-| Per-task Adam | `per_task_adam` | `scripts/train.sh per_task_adam SEED` | 0–2 | 92 ± 9 / 97 ± 5 | 0.00 | +0.2 / −3.6 | −3.2 | TODO: map run ids |
-| Modality routing | `modal` | `scripts/train.sh modal SEED` | 0–2 | 78 ± 55 / 65 ± 16 | +0.05 | in supplement | — | TODO: map run ids |
-| Depth allocation 1 / 0.03 | `depth_1_003` | `scripts/train.sh depth_1_003 SEED` | 0–2 | 72 ± 28 / 61 ± 8 | −0.02 | −0.2 / −0.3 | +0.3 | TODO: map run ids |
-| Depth allocation 0.3 / 0.03 | `depth_03_003` | `scripts/train.sh depth_03_003 SEED` | 0–2 | 84 ± 52 / 75 ± 6 | −0.01 | +0.5 / −0.2 | −0.3 | TODO: map run ids |
-| Depth allocation 0.03 / 1 | `depth_003_1` | `scripts/train.sh depth_003_1 SEED` | 0–2 | 61 ± 23 / 44 ± 45 | +0.01 | −0.6 / −6.9 | −6.0 | TODO: map run ids |
-| **StepShare-Adam** | `ssadam` | `scripts/train.sh ssadam SEED` | 0–4 | **91 ± 14 / 89 ± 8** | +0.01 | −0.1 / **−0.5** | **−0.4** | TODO: map run ids |
+| Dense, w = 1 (reference) | `joint` | `scripts/train.sh joint SEED` | 0–4 | — | 0.00 | −0.2 / −0.5 | −0.3 | `s3` seeds 0–2; `s6` seeds 3–4 |
+| Dense, w = 0.1 | `joint_w01` | `scripts/train.sh joint_w01 SEED` | 0–2 | 68 ± 18 / 60 ± 31 | 0.00 | +0.1 / −2.8 | −2.6 | `s3` seeds 0–2 |
+| Dense, w = 0.03 | `joint_w003` | `scripts/train.sh joint_w003 SEED` | 0–4 | 82 ± 12 / 78 ± 10 | 0.00 | +0.3 / −5.4 | −5.1 | `s3` seeds 0–2; `s6` seeds 3–4 |
+| Dense, w = 0.01 | `joint_w001` | `scripts/train.sh joint_w001 SEED` | 0–2 | 95 ± 9 / 90 ± 26 | 0.00 | −1.4 / −7.1 | −6.4 | `s4` seeds 0–2 |
+| Task routing, w = 1 | `task` | `scripts/train.sh task SEED` | 0–4 | 60 ± 22 / 29 ± 48 | 0.00 | +0.4 / +0.1 | −0.1 | `s4` seeds 0–2; `s6` seeds 3–4 |
+| Task routing, w = 0.1 | `task_w01` | `scripts/train.sh task_w01 SEED` | 0–2 | 80 ± 17 / 73 ± 19 | 0.00 | +0.7 / −1.7 | −1.1 | `s4` seeds 0–2 |
+| Task routing, w = 0.03 | `task_w003` | `scripts/train.sh task_w003 SEED` | 0–4 | 93 ± 5 / 96 ± 5 | −0.01 | −0.2 / −2.9 | −2.8 | `s4` seeds 0–2; `s6` seeds 3–4 |
+| Per-loss clipping | `per_loss` | `scripts/train.sh per_loss SEED` | 0–2 | 60 ± 23 / 51 ± 17 | −0.01 | +0.2 / −1.9 | −2.1 | `s3` seeds 0–2 |
+| Per-task normalised gradients | `per_task_norm` | `scripts/train.sh per_task_norm SEED` | 0–2 | 90 ± 10 / 86 ± 12 | +0.01 | −0.8 / −3.8 | −3.7 | `s6` seeds 0–2 |
+| Per-task Adam | `per_task_adam` | `scripts/train.sh per_task_adam SEED` | 0–2 | 92 ± 9 / 97 ± 5 | 0.00 | +0.2 / −3.6 | −3.2 | `s6` seeds 0–2 |
+| Modality routing | `modal` | `scripts/train.sh modal SEED` | 0–2 | 78 ± 55 / 65 ± 16 | +0.05 | in supplement | — | `s3` seeds 0–2 |
+| Depth allocation 1 / 0.03 | `depth_1_003` | `scripts/train.sh depth_1_003 SEED` | 0–2 | 72 ± 28 / 61 ± 8 | −0.02 | −0.2 / −0.3 | +0.3 | `s5` seeds 0–2 |
+| Depth allocation 0.3 / 0.03 | `depth_03_003` | `scripts/train.sh depth_03_003 SEED` | 0–2 | 84 ± 52 / 75 ± 6 | −0.01 | +0.5 / −0.2 | −0.3 | `s5` seeds 0–2 |
+| Depth allocation 0.03 / 1 | `depth_003_1` | `scripts/train.sh depth_003_1 SEED` | 0–2 | 61 ± 23 / 44 ± 45 | +0.01 | −0.6 / −6.9 | −6.0 | `s5` seeds 0–2 |
+| **StepShare-Adam** | `ssadam` | `scripts/train.sh ssadam SEED` | 0–4 | **91 ± 14 / 89 ± 8** | +0.01 | −0.1 / **−0.5** | **−0.4** | `s10` seeds 0–4 |
 
 Generation-only (`gen`) and understanding-only (`und`) runs are the two references of the recovery; they are trained
 for seeds 0–4 with the same settings.
 
-Numbers are the paper's Table 2 (`n` seeds, mean ± 95% t interval). `scripts/table2.sh` re-derives them from the runs.
+Numbers are the paper's Table 2 (`n` seeds, mean ± 95% t interval). They are regenerated from the runs by
+`scripts/make_table2.py`, which writes `results/table2.json` (all values) and `results/table2_runs.json` (which run
+directory each arm and seed used). Every row of Table 2 matches the paper; the L28 and worst-layer values of the
+modality arm are not in Table 2 (they are in the supplement).
 
 Evaluation of a set of arms and the table itself:
 
@@ -56,8 +59,8 @@ the training-average gradient ratio.
 ## Status
 
 - Code: the files in `stepshare/`, `bagel/`, `scripts/`, `tests/` are the ones used for every reported result.
-- Configurations: `configs/arms.json` lists all 25 arms.
+- Configurations: `configs/arms.json` lists all 25 arms; `results/table2_runs.json` lists the run of each arm and seed.
 - Tests: all six CPU tests pass on Python 3.12 (`tests/test_*.py`).
-- Results: the per-run metrics are not yet exported into `results/`. Mapping the cluster run directories to the arm
-  names above is the open step; until it is done, the numbers in the table above are the paper's, not re-derived.
+- Results: `results/table2.json` holds the table, regenerated from the runs by `scripts/make_table2.py`. The runs
+  themselves (checkpoints, logs) are not distributed.
 - Checkpoints: not distributed here.
