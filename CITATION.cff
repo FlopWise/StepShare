@@ -6,6 +6,23 @@ authors:
   - family-names: Li
     given-names: Runguo
     affiliation: University of Illinois Urbana-Champaign
-# Add the other authors here, in order, once they are confirmed.
+  - family-names: Huang
+    given-names: Junjie
+    affiliation: University of Science and Technology of China
+  - family-names: Wang
+    given-names: Zijia
+    affiliation: University of Oxford
+  - family-names: Aiersilan
+    given-names: Aizierjiang
+    affiliation: George Washington University
+  - family-names: Lu
+    given-names: Dezhen
+    affiliation: Eberhard-Karls-Universität Tübingen
+  - family-names: Shen
+    given-names: Hechuan
+    affiliation: Wuhan University
+  - family-names: Liu
+    given-names: Yongtai
+    affiliation: Korea Advanced Institute of Science and Technology
 status: preprint
 license: MIT

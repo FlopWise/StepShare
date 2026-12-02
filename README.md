@@ -83,7 +83,7 @@ If you use StepShare, please cite the preprint. `CITATION.cff` is the source of 
 ```bibtex
 @unpublished{li2026stepshare,
   title  = {StepShare: Diagnosing and Rebalancing the Generation Gap in Native Unified Multimodal Models},
-  author = {Li, Runguo},
+  author = {Li, Runguo and Huang, Junjie and Wang, Zijia and Aiersilan, Aizierjiang and Lu, Dezhen and Shen, Hechuan and Liu, Yongtai},
   year   = {2026},
   note   = {Preprint}
 }
