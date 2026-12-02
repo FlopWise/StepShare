@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StepShare · Diagnosing and rebalancing the generation gap</title>
 <meta name="description" content="At equal loss weights, generation in a native unified model is starved rather than conflicted. StepShare measures each task's share of every AdamW step and rebalances it.">
-<link rel="canonical" href="https://LiRunGuo.github.io/StepShare/">
+<link rel="canonical" href="https://FlopWise.github.io/StepShare/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="StepShare">
 <meta property="og:description" content="Generation in a native unified model is starved, not conflicted: it gets under 1% of each AdamW step.">
@@ -25,7 +25,7 @@
   <nav aria-label="Sections">
     <a href="#method">Method</a><a href="#start">Start</a><a href="#results">Results</a><a href="#share">Share</a><a href="#release">Release</a>
   </nav>
-  <a class="gh" href="https://github.com/LiRunGuo/StepShare">GitHub</a>
+  <a class="gh" href="https://github.com/FlopWise/StepShare">GitHub</a>
 </header>
 
 <main id="main">
@@ -39,7 +39,7 @@
   <div class="actions">
     <a class="btn primary" href="#start">Quick start</a>
     <a class="btn" href="#results">See the results</a>
-    <a class="btn" href="https://github.com/LiRunGuo/StepShare">Code</a>
+    <a class="btn" href="https://github.com/FlopWise/StepShare">Code</a>
   </div>
   <ul class="pillars">
     <li><span class="num"><span data-v="denseShareW1">0.9</span>%</span><span class="lbl">of each AdamW step is generation's at equal weights</span></li>
@@ -73,7 +73,7 @@ optim_u.step(); optim_g.step()</code></pre>
   <div class="cards two">
     <article class="card term">
       <h3>For you</h3>
-      <pre><code id="cmd-block">git clone https://github.com/LiRunGuo/StepShare && cd StepShare
+      <pre><code id="cmd-block">git clone https://github.com/FlopWise/StepShare && cd StepShare
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
 for t in tests/test_*.py; do python "$t"; done</code></pre>
@@ -140,7 +140,7 @@ Table 2 from configs/arms.json and report the numbers next to results/table2.jso
 
 <footer class="foot">
   <span>Numbers are generated from <code>results/</code> at commit <span id="commit"></span>.</span>
-  <a href="https://github.com/LiRunGuo/StepShare">GitHub</a>
+  <a href="https://github.com/FlopWise/StepShare">GitHub</a>
 </footer>
 </body>
 </html>

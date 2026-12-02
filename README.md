@@ -2,14 +2,14 @@
 <p align="center"><strong>Diagnosing and rebalancing the generation gap in native unified multimodal models</strong></p>
 
 <p align="center">
-  <a href="https://LiRunGuo.github.io/StepShare/">Project page</a> ·
+  <a href="https://FlopWise.github.io/StepShare/">Project page</a> ·
   <a href="docs/reproduce.md">Reproduce</a> ·
   <a href="results/table2.json">Results</a> ·
   <a href="CITATION.cff">Cite</a>
 </p>
 
 <p align="center">
-  <img alt="tests" src="https://github.com/LiRunGuo/StepShare/actions/workflows/test.yml/badge.svg">
+  <img alt="tests" src="https://github.com/FlopWise/StepShare/actions/workflows/test.yml/badge.svg">
   <img alt="python" src="https://img.shields.io/badge/python-3.12-blue">
   <img alt="status" src="https://img.shields.io/badge/paper-preprint-lightgrey">
 </p>
@@ -35,7 +35,7 @@ generation task receives very little of each AdamW update, and it rebalances tha
 CPU only, a few seconds per test, Python 3.12.
 
 ```bash
-git clone https://github.com/LiRunGuo/StepShare && cd StepShare
+git clone https://github.com/FlopWise/StepShare && cd StepShare
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
 for t in tests/test_*.py; do python "$t"; done
