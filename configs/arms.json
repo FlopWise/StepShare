@@ -1,0 +1,204 @@
+{
+  "_about": "Frozen flags per training arm (one row of Table 2 or a supplementary arm). Shared settings are in scripts/train.sh (COMMON, SPLIT). Generated from scripts/train.sh; edit the script, then regenerate.",
+  "shared": {
+    "steps": 9000,
+    "eval_every": 1000,
+    "n_val": 512,
+    "eval_bs": 64,
+    "grad_ckpt": true,
+    "t_dist": "logit_normal",
+    "t_mu": 0.8,
+    "t_sigma": 0.8,
+    "pred": "x",
+    "cap_drop": 0.1,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "warmup_steps": 200,
+    "schedule": "cosine",
+    "clip": 1.0,
+    "adam_probe_every": 50,
+    "seeds_key_arms": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seeds_other_arms": [
+      0,
+      1,
+      2
+    ]
+  },
+  "arms": {
+    "gen": [
+      "--arm",
+      "gen"
+    ],
+    "und": [
+      "--arm",
+      "und"
+    ],
+    "joint": [
+      "--arm",
+      "joint"
+    ],
+    "joint_w01": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "0.1"
+    ],
+    "joint_w003": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "0.03"
+    ],
+    "joint_w001": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "0.01"
+    ],
+    "task": [
+      "--arm",
+      "joint",
+      "--route",
+      "task"
+    ],
+    "task_w01": [
+      "--arm",
+      "joint",
+      "--route",
+      "task",
+      "--und_weight",
+      "0.1"
+    ],
+    "task_w003": [
+      "--arm",
+      "joint",
+      "--route",
+      "task",
+      "--und_weight",
+      "0.03"
+    ],
+    "per_loss": [
+      "--arm",
+      "joint",
+      "--clip_mode",
+      "per_loss"
+    ],
+    "per_task_norm": [
+      "--arm",
+      "joint",
+      "--clip_mode",
+      "normalize"
+    ],
+    "per_task_adam": [
+      "--arm",
+      "joint",
+      "--split_adam"
+    ],
+    "per_task_adam_lr05": [
+      "--arm",
+      "joint",
+      "--split_adam",
+      "--lr",
+      "5e-5"
+    ],
+    "modal": [
+      "--arm",
+      "joint",
+      "--route",
+      "modal",
+      "--route_parts",
+      "all",
+      "--route_init",
+      "scratch"
+    ],
+    "depth_1_003": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "0.03",
+      "--und_weight_shallow",
+      "1.0"
+    ],
+    "depth_03_003": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "0.03",
+      "--und_weight_shallow",
+      "0.3"
+    ],
+    "depth_003_1": [
+      "--arm",
+      "joint",
+      "--und_weight",
+      "1.0",
+      "--und_weight_shallow",
+      "0.03"
+    ],
+    "ssadam": [
+      "--arm",
+      "joint",
+      "--split_adam",
+      "--gen_lr_shallow",
+      "0.3"
+    ],
+    "ssadam_b01": [
+      "--arm",
+      "joint",
+      "--split_adam",
+      "--gen_lr_shallow",
+      "0.1"
+    ],
+    "ratio_c3": [
+      "--arm",
+      "joint",
+      "--clip_mode",
+      "depth_ratio",
+      "--rho_shallow",
+      "3",
+      "--rho_deep",
+      "1"
+    ],
+    "ratio_c10": [
+      "--arm",
+      "joint",
+      "--clip_mode",
+      "depth_ratio",
+      "--rho_shallow",
+      "10",
+      "--rho_deep",
+      "1"
+    ],
+    "task_per_task_adam": [
+      "--arm",
+      "joint",
+      "--route",
+      "task",
+      "--split_adam"
+    ],
+    "gen_lr3e5": [
+      "--arm",
+      "gen",
+      "--lr",
+      "3e-5"
+    ],
+    "gen_lr1e5": [
+      "--arm",
+      "gen",
+      "--lr",
+      "1e-5"
+    ],
+    "gen_lr5e6": [
+      "--arm",
+      "gen",
+      "--lr",
+      "5e-6"
+    ]
+  }
+}

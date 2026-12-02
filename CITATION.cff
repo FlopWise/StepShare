@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the preprint."
+title: "StepShare: Diagnosing and Rebalancing the Generation Gap in Native Unified Multimodal Models"
+type: software
+authors:
+  - family-names: Li
+    given-names: Runguo
+    affiliation: University of Illinois Urbana-Champaign
+# Add the other authors here, in order, once they are confirmed.
+status: preprint
+# license: to be decided
