@@ -91,4 +91,4 @@ If you use StepShare, please cite the preprint. `CITATION.cff` is the source of 
 
 ## License
 
-To be decided by the authors before the repository is made public.
+The code is released under the [MIT License](LICENSE).
