@@ -83,3 +83,8 @@ table.t2 tr.hl th, table.t2 tr.hl td { background: rgba(42, 120, 214, 0.07); fon
   .top nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* author block under the title, as on the arXiv version */
+.authors { font-size: 17px; color: var(--ink); margin: 0 0 6px; }
+.authors sup, .affil sup { font-size: 0.7em; }
+.affil { font-size: 14px; color: var(--muted); margin: 0 0 4px; max-width: 80ch; }
